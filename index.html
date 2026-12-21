@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Planos CapCut Pro e Canva Pro com atendimento direto pelo WhatsApp da DavidDesign.">
+  <title>DavidDesign | CapCut Pro e Canva Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.handleImageError = function (img) {
+      if (!img || img.dataset.errorHandled === "true") return;
+      img.dataset.errorHandled = "true";
+      img.hidden = true;
+
+      const frame = img.closest("[data-media-frame]");
+      if (frame) {
+        const fallback = frame.querySelector(".media-fallback");
+        if (fallback) {
+          fallback.hidden = false;
+          fallback.setAttribute("aria-hidden", "false");
+        }
+      }
+
+      const logoFallback = img.closest("[data-logo-fallback]");
+      if (logoFallback) {
+        logoFallback.hidden = false;
+      }
+    };
+
+    window.addEventListener("error", function (event) {
+      if (event.target instanceof HTMLImageElement) {
+        window.handleImageError(event.target);
+      }
+    }, true);
+  </script>
+  <style>
+    :root {
+      --bg: #090711;
+      --bg-soft: #120d20;
+      --surface: rgba(24, 18, 39, .82);
+      --surface-strong: #1b1430;
+      --text: #f8f7ff;
+      --muted: #bbb7c9;
+      --purple: #9d5cff;
+      --magenta: #f52bcb;
+      --cyan: #24d9ff;
+      --blue: #4d7cff;
+      --amber: #ffb43b;
+      --success: #36e2a3;
+      --line: rgba(255, 255, 255, .1);
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .38);
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 150px;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 94px;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(157, 92, 255, .18), transparent 28%),
+        radial-gradient(circle at 10% 33%, rgba(36, 217, 255, .12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 180, 59, .28);
+      border-radius: 999px;
+      background: rgba(255, 180, 59, .08);
+      color: #ffd999;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section--soft {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 255, 255, .018);
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 7vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(9, 7, 17, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .header__inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      min-width: 128px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand__image {
+      width: 126px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+      border-radius: 8px;
+    }
+
+    .brand__fallback {
+      display: inline-flex;
+      height: 44px;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid rgba(36, 217, 255, .28);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(157, 92, 255, .25), rgba(36, 217, 255, .12));
+      color: var(--text);
+      font-size: .94rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .nav {
+      display: flex;
+      order: 3;
+      width: 100%;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      padding: 8px 0 10px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav a {
+      transition: color .2s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--text);
+    }
+
+    .header__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #1cbf5d);
+      color: #04130b;
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      padding: 54px 0 68px;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: -40%;
+      width: 80%;
+      height: 70%;
+      border-radius: 50%;
+      background: rgba(157, 92, 255, .14);
+      filter: blur(80px);
+      content: "";
+    }
+
+    .hero__grid {
+      display: grid;
+      gap: 38px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 11vw, 5.2rem);
+      line-height: .98;
+      letter-spacing: -.06em;
+    }
+
+    .hero__subtitle {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 4.5vw, 1.16rem);
+    }
+
+    .hero__actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      font-size: .92rem;
+      font-weight: 800;
+      text-align: center;
+      transition: transform .2s ease, border-color .2s ease, filter .2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .button--primary {
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      box-shadow: 0 12px 35px rgba(245, 43, 203, .24);
+      color: white;
+    }
+
+    .button--secondary {
+      border-color: rgba(36, 217, 255, .35);
+      background: rgba(36, 217, 255, .08);
+      color: #dffaff;
+    }
+
+    .button--whatsapp {
+      background: linear-gradient(135deg, #25d366, #19bd58);
+      color: #04130b;
+    }
+
+    .button--ghost {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, .035);
+      color: var(--text);
+    }
+
+    .hero__proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .hero__proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero__visual {
+      min-width: 0;
+    }
+
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: linear-gradient(145deg, #19112c, #0e1425);
+      box-shadow: var(--shadow);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-frame--hero {
+      aspect-ratio: 16 / 10;
+      border-radius: 28px;
+    }
+
+    .media-frame--card {
+      aspect-ratio: 895 / 1120;
+      border-radius: 18px;
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 10px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(36, 217, 255, .24), transparent 34%),
+        radial-gradient(circle at 80% 75%, rgba(245, 43, 203, .22), transparent 36%),
+        linear-gradient(145deg, #19112c, #0a0b16);
+      text-align: center;
+    }
+
+    .media-fallback__icon {
+      font-size: clamp(2.2rem, 11vw, 4rem);
+      filter: drop-shadow(0 12px 24px rgba(157, 92, 255, .45));
+    }
+
+    .media-fallback__title {
+      font-size: clamp(1.05rem, 5vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .media-fallback__price {
+      color: var(--amber);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .media-fallback__hint {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 600;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .step__number {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(157, 92, 255, .22);
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .plans {
+      display: grid;
+      gap: 18px;
+    }
+
+    .plan-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018)),
+        var(--surface);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .18);
+    }
+
+    .plan-card__tag {
+      position: absolute;
+      z-index: 3;
+      top: 28px;
+      left: 28px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 180, 59, .25);
+      border-radius: 999px;
+      background: rgba(9, 7, 17, .86);
+      color: #ffd999;
+      font-size: .68rem;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+    }
+
+    .plan-card__body {
+      padding: 18px 4px 4px;
+    }
+
+    .plan-card h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.25;
+    }
+
+    .plan-card__meta {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .plan-card__price {
+      color: var(--amber);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .plan-card__duration {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .plan-card__rules {
+      margin: 16px 0 18px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .plan-card__rules li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .plan-card__rules li::before {
+      color: var(--success);
+      content: "✓";
+      font-weight: 800;
+    }
+
+    .plan-card .button {
+      width: 100%;
+    }
+
+    .comparison-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .compare-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .compare-card--shared {
+      background:
+        radial-gradient(circle at 100% 0, rgba(36, 217, 255, .16), transparent 36%),
+        var(--surface);
+    }
+
+    .compare-card--individual {
+      background:
+        radial-gradient(circle at 100% 0, rgba(245, 43, 203, .16), transparent 36%),
+        var(--surface);
+    }
+
+    .compare-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .compare-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .compare-card__prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .compare-card__prices span {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+      color: #ffd999;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .compare-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .trust-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .trust-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .trust-card__icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 15px;
+      background: rgba(36, 217, 255, .1);
+      font-size: 1.35rem;
+    }
+
+    .trust-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .trust-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .metric-strip {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      padding: 18px;
+      border: 1px solid rgba(255, 180, 59, .18);
+      border-radius: 18px;
+      background: rgba(255, 180, 59, .055);
+    }
+
+    .metric strong {
+      display: block;
+      color: #ffd999;
+      font-size: 1.25rem;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    summary {
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      flex: 0 0 auto;
+      color: var(--cyan);
+      content: "+";
+      font-size: 1.35rem;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .final-cta {
+      padding: 72px 0 84px;
+    }
+
+    .final-cta__panel {
+      padding: 28px 20px;
+      border: 1px solid rgba(157, 92, 255, .26);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 0, rgba(36, 217, 255, .18), transparent 32%),
+        radial-gradient(circle at 85% 100%, rgba(245, 43, 203, .17), transparent 34%),
+        #151024;
+      box-shadow: var(--shadow);
+    }
+
+    .final-cta h2 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      line-height: 1.04;
+      letter-spacing: -.05em;
+    }
+
+    .final-cta p {
+      margin: 16px 0 24px;
+      color: var(--muted);
+    }
+
+    .final-cta__buttons {
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer {
+      padding: 30px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--text);
+    }
+
+    .footer p {
+      margin: 8px 0;
+    }
+
+    .float-whatsapp {
+      position: fixed;
+      z-index: 60;
+      right: 18px;
+      bottom: 108px;
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #19bd58);
+      color: #04130b;
+      box-shadow: 0 14px 35px rgba(37, 211, 102, .32);
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .quick-bar {
+      position: fixed;
+      z-index: 70;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(9, 7, 17, .94);
+      backdrop-filter: blur(18px);
+    }
+
+    .quick-bar__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .quick-bar select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 34px 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #181226;
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .quick-bar__link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 15px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #25d366, #19bd58);
+      color: #04130b;
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(3, 2, 8, .92);
+      backdrop-filter: blur(16px);
+    }
+
+    .lightbox__dialog {
+      position: relative;
+      width: min(94vw, 760px);
+      max-height: 92vh;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #120d20;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      z-index: 4;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      background: rgba(9, 7, 17, .78);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.35rem;
+    }
+
+    .lightbox__media {
+      position: relative;
+      display: grid;
+      min-height: min(76vh, 650px);
+      place-items: center;
+      background: #090711;
+    }
+
+    .lightbox__media img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    .lightbox__media .media-fallback {
+      position: absolute;
+    }
+
+    .lightbox__caption {
+      padding: 14px 18px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (min-width: 620px) {
+      .hero__actions,
+      .final-cta__buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero__actions .button:last-child,
+      .final-cta__buttons .button:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps,
+      .comparison-grid,
+      .trust-grid,
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .step:last-child,
+      .trust-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 900px) {
+      html {
+        scroll-padding-top: 92px;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .header__inner {
+        flex-wrap: nowrap;
+      }
+
+      .nav {
+        order: 0;
+        width: auto;
+        overflow: visible;
+        padding: 0;
+      }
+
+      .header__cta {
+        display: none;
+      }
+
+      .hero {
+        padding: 86px 0 96px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.08fr .92fr;
+        align-items: center;
+      }
+
+      .hero__actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .hero__actions .button:last-child {
+        grid-column: auto;
+      }
+
+      .section {
+        padding: 104px 0;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .step:last-child,
+      .trust-card:last-child {
+        grid-column: auto;
+      }
+
+      .plans {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .plans--canva {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .final-cta__panel {
+        padding: 52px;
+      }
+
+      .final-cta__buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .final-cta__buttons .button:last-child {
+        grid-column: auto;
+      }
+
+      .float-whatsapp {
+        bottom: 24px;
+      }
+
+      .quick-bar {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#topo" aria-label="DavidDesign - voltar ao topo" data-logo-fallback>
+        <img class="brand__image" src="assets/Logo_david.jpeg" alt="DavidDesign" onerror="handleImageError(this)">
+        <span class="brand__fallback" hidden>DavidDesign</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#planos">Planos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#confianca">Confiança</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="header__cta" href="#" data-wa-message="Olá! Vim pelo TikTok e quero conhecer os planos da DavidDesign.">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">🎬 VEIO DO TIKTOK? • ATÉ 80% OFF POR TEMPO LIMITADO</p>
+          <h1>O mesmo <span class="gradient-text">CapCut Pro e Canva Pro</span> do vídeo, por muito menos</h1>
+          <p class="hero__subtitle">Escolha seu plano em segundos, veja as regras com clareza e chame no WhatsApp com o pedido pronto para Pix.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#capcut">Ir para CapCut Pro</a>
+            <a class="button button--secondary" href="#canva">Ir para Canva Pro</a>
+            <a class="button button--whatsapp" href="#" data-wa-message="Olá! Vim pelo TikTok e quero falar sobre os planos da DavidDesign.">Falar no WhatsApp</a>
+          </div>
+          <div class="hero__proof" aria-label="Benefícios">
+            <span>✓ Acesso testado</span>
+            <span>✓ Pix rápido</span>
+            <span>✓ Suporte direto</span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="media-frame media-frame--hero" data-media-frame data-lightbox
+                  data-fallback-title="CapCut Pro + Canva Pro"
+                  data-fallback-price="Planos a partir de R$ 15,99"
+                  data-fallback-icon="🎬"
+                  tabindex="0" role="button" aria-label="Ampliar banner comparativo">
+            <img src="assets/Canva_Capcut.jpeg" alt="Comparativo geral CapCut e Canva" onerror="handleImageError(this)">
+            <div class="media-fallback" hidden aria-hidden="true">
+              <div class="media-fallback__icon">🎬</div>
+              <div class="media-fallback__title">CapCut Pro + Canva Pro</div>
+              <div class="media-fallback__price">Planos a partir de R$ 15,99</div>
+              <div class="media-fallback__hint">Toque para ampliar</div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Passo a passo</p>
+          <h2>Como funciona</h2>
+          <p>Do plano ao acesso, com regras claras e atendimento direto.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step__number">1</div>
+            <h3>Escolha o plano</h3>
+            <p>Compartilhado ou Individual, em 7 ou 30 dias. Compare os preços e veja qual formato combina com seu uso.</p>
+          </article>
+          <article class="step">
+            <div class="step__number">2</div>
+            <h3>Clique no botão do plano</h3>
+            <p>O WhatsApp abre com a mensagem já preenchida, incluindo o plano, a duração e o valor.</p>
+          </article>
+          <article class="step">
+            <div class="step__number">3</div>
+            <h3>Receba o acesso testado</h3>
+            <p>Faça a ativação via Pix, receba o acesso testado e conte com suporte e reposição conforme as regras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-heading" id="capcut">
+          <p class="eyebrow">CapCut Pro</p>
+          <h2>Escolha seu plano <span class="gradient-text">CapCut Pro</span></h2>
+          <p>Quatro opções para editar com mais recursos. Clique no plano e envie o pedido pronto pelo WhatsApp.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan-card">
+            <span class="plan-card__tag">Opção mais econômica</span>
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="CapCut Pro Compartilhado"
+                    data-fallback-price="7 dias — R$ 15,99"
+                    data-fallback-icon="🎬" tabindex="0" role="button" aria-label="Ampliar CapCut Pro Compartilhado 7 dias">
+              <img src="assets/Capcut_compartilhado7.jpeg" alt="CapCut Pro Compartilhado 7 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">🎬</div>
+                <div class="media-fallback__title">CapCut Pro Compartilhado</div>
+                <div class="media-fallback__price">7 dias — R$ 15,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>CapCut Pro Compartilhado — 7 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 15,99</span>
+                <span class="plan-card__duration">7 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Economia máxima</li>
+                <li>Regras de uso compartilhado</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o CapCut Pro Compartilhado — 7 dias por R$ 15,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-card__tag">Mais pedido</span>
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="CapCut Pro Compartilhado"
+                    data-fallback-price="30 dias — R$ 37,99"
+                    data-fallback-icon="🎬" tabindex="0" role="button" aria-label="Ampliar CapCut Pro Compartilhado 30 dias">
+              <img src="assets/Capcut_compartilhado30.jpeg" alt="CapCut Pro Compartilhado 30 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">🎬</div>
+                <div class="media-fallback__title">CapCut Pro Compartilhado</div>
+                <div class="media-fallback__price">30 dias — R$ 37,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>CapCut Pro Compartilhado — 30 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 37,99</span>
+                <span class="plan-card__duration">30 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Melhor custo por mês</li>
+                <li>Uso compartilhado conforme regras</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o CapCut Pro Compartilhado — 30 dias por R$ 37,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-card__tag">Acesso exclusivo</span>
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="CapCut Pro Individual"
+                    data-fallback-price="7 dias — R$ 25,99"
+                    data-fallback-icon="✨" tabindex="0" role="button" aria-label="Ampliar CapCut Pro Individual 7 dias">
+              <img src="assets/Capcut_indivual7.jpeg" alt="CapCut Pro Individual 7 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">✨</div>
+                <div class="media-fallback__title">CapCut Pro Individual</div>
+                <div class="media-fallback__price">7 dias — R$ 25,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>CapCut Pro Individual — 7 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 25,99</span>
+                <span class="plan-card__duration">7 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Acesso exclusivo</li>
+                <li>Sem telas compartilhadas</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o CapCut Pro Individual — 7 dias por R$ 25,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-card__tag">Mais liberdade de uso</span>
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="CapCut Pro Individual"
+                    data-fallback-price="30 dias — R$ 38,99"
+                    data-fallback-icon="✨" tabindex="0" role="button" aria-label="Ampliar CapCut Pro Individual 30 dias">
+              <img src="assets/Capcut_indivual30.jpeg" alt="CapCut Pro Individual 30 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">✨</div>
+                <div class="media-fallback__title">CapCut Pro Individual</div>
+                <div class="media-fallback__price">30 dias — R$ 38,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>CapCut Pro Individual — 30 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 38,99</span>
+                <span class="plan-card__duration">30 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Acesso exclusivo</li>
+                <li>Mais liberdade de uso</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o CapCut Pro Individual — 30 dias por R$ 38,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading" id="canva" style="margin-top: 72px;">
+          <p class="eyebrow">Canva Pro</p>
+          <h2>Planos <span class="gradient-text">Canva Pro</span></h2>
+          <p>Design rápido para posts, vídeos e conteúdos com uma operação simples de ativação.</p>
+        </div>
+
+        <div class="plans plans--canva">
+          <article class="plan-card">
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="Canva Pro"
+                    data-fallback-price="30 dias — R$ 16,99"
+                    data-fallback-icon="🎨" tabindex="0" role="button" aria-label="Ampliar Canva Pro 30 dias">
+              <img src="assets/Canva_individual.jpeg" alt="Canva Pro 30 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">🎨</div>
+                <div class="media-fallback__title">Canva Pro</div>
+                <div class="media-fallback__price">30 dias — R$ 16,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>Canva Pro — 30 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 16,99</span>
+                <span class="plan-card__duration">30 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Recursos Pro para criar</li>
+                <li>Ativação via Pix</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o Canva Pro — 30 dias por R$ 16,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-card__tag">Mais vendido</span>
+            <figure class="media-frame media-frame--card" data-media-frame data-lightbox
+                    data-fallback-title="Canva Pro + Plus IA"
+                    data-fallback-price="30 dias — R$ 18,99"
+                    data-fallback-icon="🤖" tabindex="0" role="button" aria-label="Ampliar Canva Pro Plus IA 30 dias">
+              <img src="assets/Canva_Plus.jpeg" alt="Canva Pro Plus IA 30 dias" onerror="handleImageError(this)">
+              <div class="media-fallback" hidden aria-hidden="true">
+                <div class="media-fallback__icon">🤖</div>
+                <div class="media-fallback__title">Canva Pro + Plus IA</div>
+                <div class="media-fallback__price">30 dias — R$ 18,99</div>
+                <div class="media-fallback__hint">Toque para ampliar</div>
+              </div>
+            </figure>
+            <div class="plan-card__body">
+              <h3>Canva Pro + PLUS IA — 30 dias</h3>
+              <div class="plan-card__meta">
+                <span class="plan-card__price">R$ 18,99</span>
+                <span class="plan-card__duration">30 dias</span>
+              </div>
+              <ul class="plan-card__rules">
+                <li>Recursos Pro + IA</li>
+                <li>Mais vendido</li>
+              </ul>
+              <a class="button button--whatsapp" href="#" data-wa-message="Olá! Quero o Canva Pro + PLUS IA — 30 dias por R$ 18,99. Pode me passar as regras e concluir pelo Pix?">Quero este plano</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="comparativo">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Comparativo rápido</p>
+          <h2>Compartilhado <span class="gradient-text">vs.</span> Individual</h2>
+          <p>A diferença está no formato de acesso e no nível de liberdade de uso.</p>
+        </div>
+        <div class="comparison-grid">
+          <article class="compare-card compare-card--shared">
+            <h3>Compartilhado</h3>
+            <p>Escolha para economizar ao máximo e seguir as regras de uso compartilhado.</p>
+            <div class="compare-card__prices">
+              <span>7 dias — R$ 15,99</span>
+              <span>30 dias — R$ 37,99</span>
+            </div>
+            <ul>
+              <li>Economia máxima</li>
+              <li>Regras de uso compartilhado</li>
+              <li>Ideal para quem quer pagar menos</li>
+            </ul>
+          </article>
+          <article class="compare-card compare-card--individual">
+            <h3>Individual</h3>
+            <p>Escolha para acesso exclusivo, sem telas compartilhadas e mais liberdade de uso.</p>
+            <div class="compare-card__prices">
+              <span>7 dias — R$ 25,99</span>
+              <span>30 dias — R$ 38,99</span>
+            </div>
+            <ul>
+              <li>Acesso exclusivo</li>
+              <li>Sem telas compartilhadas</li>
+              <li>Mais liberdade de uso</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="confianca">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Quem somos</p>
+          <h2>DavidDesign: <span class="gradient-text">claro, direto e com suporte</span></h2>
+          <p>Uma operação pensada para criadores, com atendimento direto e uma Comunidade de Criadores que valoriza transparência.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <div class="trust-card__icon">💬</div>
+            <h3>Atendimento direto</h3>
+            <p>Você fala com a DavidDesign no WhatsApp, recebe orientação sobre o plano e escolhe com segurança.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-card__icon">🧪</div>
+            <h3>Acesso testado</h3>
+            <p>O acesso é testado antes da entrega para reduzir erros e deixar a ativação mais simples.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-card__icon">🛡️</div>
+            <h3>Reposição e suporte</h3>
+            <p>Se o acesso cair ou precisar de ajuda, há reposição/suporte conforme as regras informadas no atendimento.</p>
+          </article>
+        </div>
+        <div class="metric-strip">
+          <div class="metric">
+            <strong>Resposta rápida</strong>
+            <span>Tempo médio de resposta de poucos minutos durante o horário comercial.</span>
+          </div>
+          <div class="metric">
+            <strong>Regras transparentes</strong>
+            <span>Explicação clara, especialmente sobre o acesso compartilhado.</span>
+          </div>
+          <div class="metric">
+            <strong>Suporte + reposição</strong>
+            <span>Ajuda após a entrega, conforme o plano escolhido.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>Dúvidas <span class="gradient-text">direto ao ponto</span></h2>
+          <p>Respostas rápidas sobre entrega, suporte e compatibilidade.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Como funciona a entrega e a ativação via Pix?</summary>
+            <p>Depois da confirmação do Pix, a ativação é normalmente concluída em poucos minutos. Em horários de pico ou conforme o plano, o prazo pode variar — o atendimento informa o status antes da entrega.</p>
+          </details>
+          <details>
+            <summary>O que acontece se o acesso cair ou eu precisar de ajuda?</summary>
+            <p>Há suporte e reposição conforme as regras do plano escolhido. Chame no WhatsApp, informe o que aconteceu e siga a orientação enviada pela DavidDesign.</p>
+          </details>
+          <details>
+            <summary>O plano funciona no PC, celular, Android, iOS ou Web?</summary>
+            <p>A compatibilidade depende do plano e da plataforma escolhida. Antes da compra, confirme no WhatsApp se seu dispositivo e forma de acesso são compatíveis; o atendimento explica o formato para PC, celular, Android, iOS ou Web.</p>
+          </details>
+          <details>
+            <summary>Qual é a diferença entre Compartilhado e Individual?</summary>
+            <p>Compartilhado é a opção de economia máxima, com regras de uso compartilhado. Individual é exclusivo, sem telas compartilhadas e oferece mais liberdade de uso. A escolha certa depende do seu orçamento e do formato que você prefere.</p>
+          </details>
+          <details>
+            <summary>Os planos são de 7 ou 30 dias?</summary>
+            <p>Os planos CapCut Pro têm opções de 7 e 30 dias. Os planos Canva Pro apresentados são de 30 dias. O prazo começa conforme a ativação informada no atendimento.</p>
+          </details>
+          <details>
+            <summary>O acesso é testado antes da entrega?</summary>
+            <p>Sim. A DavidDesign busca testar o acesso antes da entrega para reduzir falhas e deixar a ativação mais simples para o cliente.</p>
+          </details>
+          <details>
+            <summary>Posso tirar dúvidas antes de comprar?</summary>
+            <p>Sim. Use o botão do WhatsApp para perguntar sobre regras, compatibilidade, prazo ou qualquer detalhe antes de concluir pelo Pix.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="cta-final">
+      <div class="container">
+        <div class="final-cta__panel">
+          <p class="eyebrow">Oferta por tempo limitado</p>
+          <h2>Escolha seu plano e fale com a DavidDesign</h2>
+          <p>O botão já abre o WhatsApp com o pedido preenchido. Confira o plano, as regras e finalize pelo Pix.</p>
+          <div class="final-cta__buttons">
+            <a class="button button--whatsapp" href="#" data-wa-message="Quero CapCut Pro Compartilhado 7 dias — R$ 15,99">Quero CapCut Pro Compartilhado 7 dias — R$ 15,99</a>
+            <a class="button button--whatsapp" href="#" data-wa-message="Quero CapCut Pro Individual 30 dias — R$ 38,99">Quero CapCut Pro Individual 30 dias — R$ 38,99</a>
+            <a class="button button--whatsapp" href="#" data-wa-message="Quero Canva Pro — R$ 16,99">Quero Canva Pro — R$ 16,99</a>
+            <a class="button button--whatsapp" href="#" data-wa-message="Quero Canva Pro + Plus IA — R$ 18,99">Quero Canva Pro + Plus IA — R$ 18,99</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>DavidDesign</strong> • oferta por tempo limitado</p>
+      <p>Revenda/suporte independente. CapCut, Canva e demais marcas pertencem aos respectivos proprietários.</p>
+      <p>As regras de uso, compatibilidade e reposição são informadas antes da ativação.</p>
+    </div>
+  </footer>
+
+  <a class="float-whatsapp" href="#" data-wa-message="Olá! Vim pelo TikTok e quero falar com a DavidDesign." aria-label="Falar no WhatsApp">✆</a>
+
+  <div class="quick-bar" aria-label="Seletor rápido de plano">
+    <div class="container quick-bar__inner">
+      <select id="quick-plan" aria-label="Escolha um plano">
+        <option value="Olá! Quero o CapCut Pro Compartilhado — 7 dias por R$ 15,99. Pode me passar as regras e concluir pelo Pix?">CapCut Compartilhado 7d — R$ 15,99</option>
+        <option value="Olá! Quero o CapCut Pro Compartilhado — 30 dias por R$ 37,99. Pode me passar as regras e concluir pelo Pix?">CapCut Compartilhado 30d — R$ 37,99</option>
+        <option value="Olá! Quero o CapCut Pro Individual — 7 dias por R$ 25,99. Pode me passar as regras e concluir pelo Pix?">CapCut Individual 7d — R$ 25,99</option>
+        <option value="Olá! Quero o CapCut Pro Individual — 30 dias por R$ 38,99. Pode me passar as regras e concluir pelo Pix?">CapCut Individual 30d — R$ 38,99</option>
+        <option value="Olá! Quero o Canva Pro — 30 dias por R$ 16,99. Pode me passar as regras e concluir pelo Pix?">Canva Pro 30d — R$ 16,99</option>
+        <option value="Olá! Quero o Canva Pro + PLUS IA — 30 dias por R$ 18,99. Pode me passar as regras e concluir pelo Pix?">Canva + Plus IA 30d — R$ 18,99</option>
+      </select>
+      <a class="quick-bar__link" id="quick-plan-link" href="#">Chamar agora</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <div class="lightbox__dialog">
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Fechar imagem ampliada">×</button>
+      <div class="lightbox__media" data-media-frame>
+        <img id="lightbox-image" alt="" onerror="handleImageError(this)">
+        <div class="media-fallback" id="lightbox-fallback" hidden aria-hidden="true">
+          <div class="media-fallback__icon" id="lightbox-icon">🎬</div>
+          <div class="media-fallback__title" id="lightbox-title">DavidDesign</div>
+          <div class="media-fallback__price" id="lightbox-price">Confira o plano no WhatsApp</div>
+          <div class="media-fallback__hint">Imagem indisponível — o plano continua disponível</div>
+        </div>
+      </div>
+      <div class="lightbox__caption" id="lightbox-caption">Toque fora da imagem ou pressione Esc para fechar.</div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5511963331156";
+
+    function criarLinkWhatsApp(mensagem) {
+      return `https://wa.me/5511963331156?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    function montarLinksWhatsApp() {
+      document.querySelectorAll("[data-wa-message]").forEach(function (link) {
+        link.href = criarLinkWhatsApp(link.dataset.waMessage);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
+    }
+
+    function montarSeletorRapido() {
+      const select = document.getElementById("quick-plan");
+      const link = document.getElementById("quick-plan-link");
+      if (!select || !link) return;
+
+      function atualizarLink() {
+        link.href = criarLinkWhatsApp(select.value);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+
+      select.addEventListener("change", atualizarLink);
+      atualizarLink();
+    }
+
+    function iniciarLightbox() {
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxFallback = document.getElementById("lightbox-fallback");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxPrice = document.getElementById("lightbox-price");
+      const lightboxIcon = document.getElementById("lightbox-icon");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const closeButton = document.getElementById("lightbox-close");
+      if (!lightbox || !lightboxImage || !lightboxFallback || !closeButton) return;
+
+      function fecharLightbox() {
+        lightbox.hidden = true;
+        document.body.classList.remove("modal-open");
+        lightboxImage.removeAttribute("src");
+      }
+
+      function abrirLightbox(trigger) {
+        const source = trigger.querySelector("img");
+        const fallbackTitle = trigger.dataset.fallbackTitle || "DavidDesign";
+        const fallbackPrice = trigger.dataset.fallbackPrice || "Confira o plano no WhatsApp";
+        const fallbackIcon = trigger.dataset.fallbackIcon || "✨";
+
+        lightboxTitle.textContent = fallbackTitle;
+        lightboxPrice.textContent = fallbackPrice;
+        lightboxIcon.textContent = fallbackIcon;
+        lightboxCaption.textContent = source ? source.alt : "Imagem indisponível";
+        lightboxImage.hidden = true;
+        lightboxFallback.hidden = true;
+        lightboxFallback.setAttribute("aria-hidden", "true");
+
+        if (source && source.currentSrc && !source.hidden) {
+          lightboxImage.hidden = false;
+          lightboxImage.alt = source.alt;
+          lightboxImage.src = source.currentSrc;
+        } else {
+          lightboxFallback.hidden = false;
+          lightboxFallback.setAttribute("aria-hidden", "false");
+        }
+
+        lightbox.hidden = false;
+        document.body.classList.add("modal-open");
+        closeButton.focus();
+      }
+
+      document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          abrirLightbox(trigger);
+        });
+        trigger.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            abrirLightbox(trigger);
+          }
+        });
+      });
+
+      closeButton.addEventListener("click", fecharLightbox);
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) fecharLightbox();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !lightbox.hidden) fecharLightbox();
+      });
+    }
+
+    montarLinksWhatsApp();
+    montarSeletorRapido();
+    iniciarLightbox();
+  </script>
+</body>
+</html>
