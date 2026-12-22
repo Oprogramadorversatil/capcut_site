@@ -26,7 +26,7 @@ capcut_site/
 ├── index.html
 ├── README.md
 └── assets/
-    ├── logo_david.png
+    ├── Logo_david.png
     ├── Canva_Capcut.jpeg
     ├── Capcut_compartilhado7.jpeg
     ├── Capcut_compartilhado30.jpeg

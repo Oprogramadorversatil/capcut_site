@@ -212,35 +212,87 @@
 
     .brand {
       display: inline-flex;
-      min-width: 150px;
+      min-width: 164px;
       align-items: center;
       gap: 10px;
       border-radius: 14px;
     }
 
+    .brand__frame {
+      position: relative;
+      display: inline-grid;
+      width: 164px;
+      height: 72px;
+      place-items: center;
+      border-radius: 18px;
+      transform-style: preserve-3d;
+      transition: transform .16s ease-out;
+      will-change: transform;
+    }
+
+    .brand__frame::before {
+      position: absolute;
+      z-index: 0;
+      inset: -2px;
+      padding: 2px;
+      border-radius: 20px;
+      background: conic-gradient(from 0deg, var(--yellow), var(--pink), var(--green), var(--blue), var(--yellow));
+      animation: logo-rgb-spin 4.5s linear infinite;
+      content: "";
+      pointer-events: none;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .brand__frame::after {
+      position: absolute;
+      z-index: -1;
+      inset: -8px;
+      border-radius: 24px;
+      background: conic-gradient(from 0deg, rgba(255, 230, 0, .25), rgba(255, 46, 147, .25), rgba(0, 255, 135, .25), rgba(0, 210, 255, .25), rgba(255, 230, 0, .25));
+      filter: blur(15px);
+      content: "";
+      opacity: .32;
+      pointer-events: none;
+      transition: opacity .25s ease, filter .25s ease;
+    }
+
+    .brand__frame:hover::after {
+      opacity: .72;
+      filter: blur(18px);
+    }
+
+    .brand__surface {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #070811;
+      transform: translateZ(8px);
+    }
+
     .brand__image {
-      width: 152px;
-      height: 58px;
+      width: 148px;
+      height: 64px;
       object-fit: contain;
-      border: 1px solid rgba(0, 210, 255, .3);
-      border-radius: 15px;
-      background: rgba(255, 255, 255, .03);
-      box-shadow: 0 0 30px rgba(0, 210, 255, .11), 0 0 30px rgba(255, 46, 147, .07);
+      border-radius: 14px;
     }
 
     .logo-fallback {
       display: inline-flex;
-      height: 58px;
+      width: 148px;
+      height: 64px;
       align-items: center;
-      padding: 0 18px;
-      border: 1px solid rgba(255, 46, 147, .35);
-      border-radius: 15px;
-      background:
-        linear-gradient(135deg, rgba(255, 230, 0, .12), rgba(255, 46, 147, .12), rgba(0, 210, 255, .12)),
-        #0b0d17;
+      justify-content: center;
+      padding: 0 10px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       font-weight: 700;
+      letter-spacing: .035em;
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
@@ -1085,6 +1137,11 @@
       100% { background-position: 300% 50%; }
     }
 
+    @keyframes logo-rgb-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     @keyframes shimmer {
       0% { left: -45%; }
       100% { left: 125%; }
@@ -1129,9 +1186,14 @@
         flex-wrap: nowrap;
       }
 
+      .brand__frame {
+        width: 180px;
+        height: 76px;
+      }
+
       .brand__image,
       .logo-fallback {
-        width: 172px;
+        width: 164px;
         height: 68px;
       }
 
@@ -1233,6 +1295,17 @@
         opacity: 1;
         transform: none;
       }
+
+      .brand__frame {
+        transform: none !important;
+        transition: none;
+      }
+
+      .brand__frame::before,
+      .brand__frame::after,
+      .logo-fallback {
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -1240,8 +1313,12 @@
   <header class="header">
     <div class="container header__inner">
       <a class="brand" href="#topo" aria-label="DavidDesign - voltar ao topo" data-logo-fallback>
-        <img class="brand__image" src="assets/logo_david.png" alt="DavidDesign" onerror="handleImageError(this)">
-        <span class="logo-fallback" hidden>DavidDesign</span>
+        <span class="brand__frame" data-logo-tilt>
+          <span class="brand__surface">
+            <img class="brand__image" src="assets/Logo_david.png" alt="DavidDesign" onerror="handleImageError(this)">
+            <span class="logo-fallback" hidden>DAVID DESIGN</span>
+          </span>
+        </span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#planos">Planos</a>
@@ -1704,6 +1781,27 @@
       atualizarAcao();
     }
 
+    function iniciarTiltDaLogo() {
+      const frame = document.querySelector("[data-logo-tilt]");
+      if (!frame) return;
+
+      const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      frame.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch" || movimentoReduzido.matches) return;
+
+        const rect = frame.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        frame.style.transform =
+          `translate3d(${x * 5}px, ${y * 5}px, 0) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`;
+      });
+
+      frame.addEventListener("pointerleave", function () {
+        frame.style.transform = "";
+      });
+    }
+
     function iniciarLightbox() {
       const lightbox = document.getElementById("lightbox");
       const image = document.getElementById("lightbox-image");
@@ -1790,6 +1888,7 @@
 
     montarLinksWhatsApp();
     montarSeletorRapido();
+    iniciarTiltDaLogo();
     iniciarLightbox();
     iniciarReveals();
   </script>
