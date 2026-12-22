@@ -313,11 +313,30 @@
     }
 
     .nav a {
+      position: relative;
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 0;
       color: var(--blue);
       font-size: .78rem;
       font-weight: 800;
-      transition: color .2s ease, text-shadow .2s ease;
+      transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
+    }
+
+    .nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--rgb);
+      background-size: 300% 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      content: "";
+      transition: transform .28s ease;
+      animation: rgb-flow 3.2s linear infinite;
     }
 
     .nav a:nth-child(2) {
@@ -338,7 +357,13 @@
 
     .nav a:hover,
     .nav a:focus-visible {
+      transform: translateY(-2px) scale(1.05);
       text-shadow: 0 0 16px currentColor;
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after {
+      transform: scaleX(1);
     }
 
     .header__cta {
@@ -919,6 +944,14 @@
       font-size: .92rem;
     }
 
+    .faq-cta {
+      width: calc(100% - 40px);
+      min-height: 50px;
+      margin: 0 20px 20px;
+      border-radius: 14px;
+      font-size: .82rem;
+    }
+
     .final-cta {
       padding: 74px 0 86px;
     }
@@ -1301,6 +1334,16 @@
       .logo-fallback {
         animation: none !important;
       }
+
+      .nav a:hover,
+      .nav a:focus-visible {
+        transform: none;
+      }
+
+      .nav a::after {
+        animation: none !important;
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -1666,27 +1709,38 @@
         <div class="faq-list reveal">
           <details>
             <summary>Como funciona a entrega e a ativação via Pix?</summary>
-            <p>Depois da confirmação do Pix, a ativação é normalmente concluída em poucos minutos. Em horários de pico ou conforme o plano, o prazo pode variar — o atendimento informa o status antes da entrega.</p>
+            <p>A entrega é feita manualmente após a confirmação do Pix para garantir que o seu acesso chegue certinho. Em horários de pico, a liberação segue a ordem de chegada — envie o comprovante no WhatsApp para agilizar.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Enviar comprovante e ativar agora</a>
           </details>
           <details>
-            <summary>O que acontece se o acesso cair ou eu precisar de ajuda?</summary>
-            <p>Há suporte e reposição conforme as regras do plano escolhido. Chame no WhatsApp, informe o que aconteceu e siga a orientação enviada pela DavidDesign.</p>
+            <summary>Por que comprar comigo?</summary>
+            <p>Você tem 100% de garantia durante o período do seu plano ou o seu dinheiro de volta, com atendimento humano e direto. Se você é novo por aqui, teste sem medo; se já é cliente, conte com a mesma confiança na renovação.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Garantir meu plano com segurança</a>
+          </details>
+          <details>
+            <summary>O que acontece se o acesso cair ou se eu precisar de ajuda?</summary>
+            <p>Você tem suporte completo para restabelecer o acesso em até 24h de segunda a domingo, e em até 48h aos fins de semana. Precisou de ajuda ou quer renovar seu ciclo? Chame direto no chat.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Acionar suporte ou renovar agora</a>
           </details>
           <details>
             <summary>O plano funciona no PC, celular, Android, iOS ou Web?</summary>
-            <p>A compatibilidade depende do plano e da plataforma escolhida. Antes da compra, confirme no WhatsApp se seu dispositivo e forma de acesso são compatíveis.</p>
+            <p>Funciona nos principais dispositivos porque o acesso é feito via e-mail (no próprio ambiente da plataforma), sem precisar instalar arquivos suspeitos.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Ver planos e começar hoje</a>
           </details>
           <details>
             <summary>Qual é a diferença entre Compartilhado e Individual?</summary>
-            <p>Compartilhado é a opção de economia máxima, com regras de uso compartilhado. Individual é exclusivo, sem telas compartilhadas e oferece mais liberdade de uso.</p>
+            <p>O Compartilhado é a opção mais econômica, ideal para uso em 1 dispositivo. Já o Individual libera até 2 dispositivos simultâneos, dando mais liberdade e exclusividade para editar seus vídeos.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Escolher o plano ideal para mim</a>
           </details>
           <details>
             <summary>Os planos são de 7 ou 30 dias?</summary>
-            <p>Os planos CapCut Pro têm opções de 7 e 30 dias. Os planos Canva Pro apresentados são de 30 dias.</p>
+            <p>Os planos de CapCut Pro estão disponíveis em 7 e 30 dias; já o Canva Pro trabalha exclusivamente no plano de 30 dias.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Ver opções de 7 e 30 dias</a>
           </details>
           <details>
             <summary>O acesso é testado antes da entrega?</summary>
-            <p>Sim. A DavidDesign busca testar o acesso antes da entrega para reduzir falhas e deixar a ativação mais simples.</p>
+            <p>Sim! Todos os acessos são testados antes do envio. Se ocorrer qualquer instabilidade, acione o WhatsApp (11) 96333-1156 imediatamente para resolvermos o mais rápido possível.</p>
+            <a class="button button--rgb faq-cta" href="#" data-wa>Falar com o suporte no WhatsApp</a>
           </details>
         </div>
       </div>
