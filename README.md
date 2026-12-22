@@ -25,8 +25,8 @@ O projeto foi preparado para publicação no GitHub Pages:
 capcut_site/
 ├── index.html
 ├── README.md
+├── Logo_david.png
 └── assets/
-    ├── Logo_david.png
     ├── Canva_Capcut.jpeg
     ├── Capcut_compartilhado7.jpeg
     ├── Capcut_compartilhado30.jpeg

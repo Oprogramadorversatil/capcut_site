@@ -212,7 +212,7 @@
 
     .brand {
       display: inline-flex;
-      min-width: 164px;
+      min-width: 132px;
       align-items: center;
       gap: 10px;
       border-radius: 14px;
@@ -221,53 +221,49 @@
     .brand__frame {
       position: relative;
       display: inline-grid;
-      width: 164px;
-      height: 72px;
+      width: 132px;
+      height: 58px;
       place-items: center;
+      overflow: hidden;
       border-radius: 18px;
+      box-shadow:
+        0 0 10px rgba(255, 230, 0, .15),
+        0 0 18px rgba(255, 46, 147, .12),
+        0 0 26px rgba(0, 210, 255, .10);
       transform-style: preserve-3d;
-      transition: transform .16s ease-out;
+      transition: transform .16s ease-out, box-shadow .25s ease;
       will-change: transform;
     }
 
     .brand__frame::before {
       position: absolute;
       z-index: 0;
-      inset: -2px;
-      padding: 2px;
-      border-radius: 20px;
-      background: conic-gradient(from 0deg, var(--yellow), var(--pink), var(--green), var(--blue), var(--yellow));
+      inset: -60%;
+      border-radius: 0;
+      background: conic-gradient(#FFE600, #FF2E93, #00FF87, #00D2FF, #FFE600);
       animation: logo-rgb-spin 4.5s linear infinite;
       content: "";
       pointer-events: none;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
     }
 
-    .brand__frame::after {
-      position: absolute;
-      z-index: -1;
-      inset: -8px;
-      border-radius: 24px;
-      background: conic-gradient(from 0deg, rgba(255, 230, 0, .25), rgba(255, 46, 147, .25), rgba(0, 255, 135, .25), rgba(0, 210, 255, .25), rgba(255, 230, 0, .25));
-      filter: blur(15px);
-      content: "";
-      opacity: .32;
-      pointer-events: none;
-      transition: opacity .25s ease, filter .25s ease;
+    .brand__frame:hover {
+      box-shadow:
+        0 0 14px rgba(255, 230, 0, .28),
+        0 0 26px rgba(255, 46, 147, .24),
+        0 0 38px rgba(0, 255, 135, .18),
+        0 0 52px rgba(0, 210, 255, .16);
     }
 
-    .brand__frame:hover::after {
-      opacity: .72;
-      filter: blur(18px);
+    .brand__frame:hover::before {
+      animation-duration: 2.2s;
     }
 
     .brand__surface {
       position: relative;
       z-index: 1;
       display: grid;
-      width: 100%;
-      height: 100%;
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
       place-items: center;
       overflow: hidden;
       border-radius: 18px;
@@ -276,21 +272,21 @@
     }
 
     .brand__image {
-      width: 148px;
-      height: 64px;
+      width: 116px;
+      height: 50px;
       object-fit: contain;
       border-radius: 14px;
     }
 
     .logo-fallback {
       display: inline-flex;
-      width: 148px;
-      height: 64px;
+      width: 116px;
+      height: 50px;
       align-items: center;
       justify-content: center;
       padding: 0 10px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.02rem;
+      font-size: .86rem;
       font-weight: 700;
       letter-spacing: .035em;
       background-clip: text;
@@ -1187,14 +1183,14 @@
       }
 
       .brand__frame {
-        width: 180px;
-        height: 76px;
+        width: 164px;
+        height: 72px;
       }
 
       .brand__image,
       .logo-fallback {
-        width: 164px;
-        height: 68px;
+        width: 148px;
+        height: 64px;
       }
 
       .nav {
@@ -1302,7 +1298,6 @@
       }
 
       .brand__frame::before,
-      .brand__frame::after,
       .logo-fallback {
         animation: none !important;
       }
@@ -1315,7 +1310,7 @@
       <a class="brand" href="#topo" aria-label="DavidDesign - voltar ao topo" data-logo-fallback>
         <span class="brand__frame" data-logo-tilt>
           <span class="brand__surface">
-            <img class="brand__image" src="assets/Logo_david.png" alt="DavidDesign" onerror="handleImageError(this)">
+            <img class="brand__image" src="Logo_david.png" alt="Logo DavidDesign" onerror="handleImageError(this)">
             <span class="logo-fallback" hidden>DAVID DESIGN</span>
           </span>
         </span>
